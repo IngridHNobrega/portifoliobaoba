@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import { useReducedMotion } from "framer-motion";
 import { Quote } from "lucide-react";
 import { useScrollEngine } from "@/components/engine/ScrollEngineContext";
@@ -8,12 +9,12 @@ import { portfolioData } from "@/data/portfolio";
 
 /**
  * Tela 05 — Interstício de Frase Estática [Ponto Médio — "Metro 2,5 de 5m"] (F15)
- * No modo horizontal (>= 768px), ocupa 210vw de trilho para criar uma pausa
- * contemplativa fixada de 110vw em z-20 antes de retomar o scroll lateral
- * para os Interesses Pessoais.
+ * No modo horizontal (>= 768px), ocupa 132vw para criar uma pausa contemplativa
+ * justa e sincronizada frame a frame via gsap.ticker (acompanhando o scrub do GSAP
+ * sem deixar gap vazio após a citação).
  */
 export function PinnedInterludeSection() {
-  const { isDesktopHorizontal, subscribeScroll } = useScrollEngine();
+  const { isDesktopHorizontal } = useScrollEngine();
   const prefersReducedMotion = useReducedMotion();
 
   const outerRef = useRef<HTMLDivElement | null>(null);
@@ -44,27 +45,26 @@ export function PinnedInterludeSection() {
 
       stage.style.transform = `translate3d(${pinOffset}px, 0, 0)`;
       if (line) {
-        line.style.transform = `scaleX(${Math.max(0.06, pauseProgress)})`;
+        line.style.transform = `scaleX(${Math.max(0.08, pauseProgress)})`;
       }
     };
 
-    const rafId = requestAnimationFrame(syncPinPosition);
-    const unsubscribe = subscribeScroll(syncPinPosition);
+    syncPinPosition();
+    gsap.ticker.add(syncPinPosition);
     window.addEventListener("resize", syncPinPosition);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      unsubscribe();
+      gsap.ticker.remove(syncPinPosition);
       window.removeEventListener("resize", syncPinPosition);
       stage.style.transform = "";
     };
-  }, [enablePinnedPause, subscribeScroll]);
+  }, [enablePinnedPause]);
 
   return (
     <div
       ref={outerRef}
       className={`relative w-full md:h-screen ${
-        enablePinnedPause ? "md:w-[210vw]" : "md:w-screen"
+        enablePinnedPause ? "md:w-[132vw]" : "md:w-screen"
       }`}
     >
       <div
@@ -100,7 +100,7 @@ export function PinnedInterludeSection() {
             <div
               ref={progressLineRef}
               className="h-full w-full origin-left bg-[var(--ink-primary)] will-change-transform"
-              style={{ transform: "scaleX(0.06)" }}
+              style={{ transform: "scaleX(0.08)" }}
             />
           </div>
           <span className="text-[11px] font-medium tracking-[0.14em] text-[var(--ink-secondary)] uppercase">
