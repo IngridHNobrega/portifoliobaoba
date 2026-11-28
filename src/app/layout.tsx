@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Great_Vibes, Plus_Jakarta_Sans } from "next/font/google";
 import { AmbientLightGlows } from "@/components/ambient/AmbientLightGlows";
 import "./globals.css";
 
@@ -7,6 +7,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "700", "800"],
   variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-dropcap",
   display: "swap",
 });
 
@@ -22,7 +29,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={plusJakartaSans.variable}>
+    <html
+      lang="pt-BR"
+      className={`${plusJakartaSans.variable} ${greatVibes.variable}`}
+    >
       <body className="min-h-screen bg-[var(--bg-cream)] font-sans text-[var(--ink-primary)] antialiased">
         <AmbientLightGlows />
         <div className="relative z-10 min-h-screen">{children}</div>
