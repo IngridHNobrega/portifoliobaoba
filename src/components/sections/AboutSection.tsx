@@ -16,7 +16,7 @@ export function AboutSection() {
   const col3 = paragraphs.slice(5, 8);
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col justify-between px-6 py-10 md:h-screen md:min-h-0 md:w-max md:px-16 md:py-10">
+    <div className="relative flex min-h-screen w-full flex-col justify-between px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:w-max md:px-16 md:py-10">
       {/* Cabeçalho editorial */}
       <header className="flex w-full items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
         <span>Quem Sou Eu</span>

@@ -143,7 +143,7 @@ export function ProjectsMagazineSection() {
             ref={(node) => setSlideRef(project.id, node)}
             data-project-id={project.id}
             style={{ zIndex: 10 + index }}
-            className={`relative flex min-h-screen w-full shrink-0 flex-col justify-between bg-[var(--bg-cream)]/80 px-6 py-10 md:h-screen md:min-h-0 md:w-screen md:px-14 md:py-10 ${
+            className={`relative flex min-h-screen w-full shrink-0 flex-col justify-between bg-[var(--bg-cream)]/80 px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:w-screen md:px-14 md:py-10 ${
               index > 0
                 ? "border-t border-[var(--border-subtle)]/80 md:border-t-0 md:border-l md:border-[var(--border-subtle)]/85 md:shadow-[-18px_0_44px_rgba(20,20,19,0.055)]"
                 : ""
