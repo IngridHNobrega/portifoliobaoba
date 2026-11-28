@@ -41,12 +41,8 @@ export default function PortfolioPage() {
           <AboutSection />
         </MagazinePage>
 
-        {/* (05) FRASE ESTÁTICA [Ponto Médio] — F15 (Pausa Contemplativa Fixada) */}
-        <MagazinePage
-          sectionId="05-frase-estatica"
-          leafIndex={4}
-          widthMode="auto"
-        >
+        {/* (05) FRASE ESTÁTICA [Ponto Médio] — F15 (Pausa Contemplativa na Timeline GSAP) */}
+        <MagazinePage sectionId="05-frase-estatica" leafIndex={4}>
           <PinnedInterludeSection />
         </MagazinePage>
 
