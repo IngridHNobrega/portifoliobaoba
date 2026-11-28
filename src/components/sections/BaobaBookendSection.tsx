@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import { useReducedMotion } from "framer-motion";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { useScrollEngine } from "@/components/engine/ScrollEngineContext";
@@ -20,7 +19,6 @@ interface BaobaBookendSectionProps {
  */
 export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
   const { isDesktopHorizontal, scrollToSection } = useScrollEngine();
-  const prefersReducedMotion = useReducedMotion();
   const isOpening = variant === "opening";
 
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -31,7 +29,7 @@ export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
     const treeLayer = treeLayerRef.current;
     if (!container || !treeLayer) return;
 
-    if (!isDesktopHorizontal || prefersReducedMotion) {
+    if (!isDesktopHorizontal) {
       treeLayer.style.transform = "";
       return;
     }
@@ -62,7 +60,7 @@ export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
       gsap.ticker.remove(syncTreeGrowth);
       treeLayer.style.transform = "";
     };
-  }, [isDesktopHorizontal, isOpening, prefersReducedMotion]);
+  }, [isDesktopHorizontal, isOpening]);
 
   return (
     <div
@@ -83,7 +81,7 @@ export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
             src={portfolioData.assets.baoba}
             alt="Ilustração em traço preto puro do Baobá ocupando a folha editorial"
             fill
-            priority={isOpening}
+            loading={isOpening ? "eager" : "lazy"}
             sizes="100vw"
             className="object-contain object-bottom select-none"
           />

@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Lock, Plus, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
-import { getMorphTransition } from "@/lib/motion";
+import { getMorphTransition, useSafeReducedMotion } from "@/lib/motion";
 
 interface ProjectSquircleCardProps {
   project: ProjectItem;
@@ -29,7 +29,7 @@ export function ProjectSquircleCard({
   isOpen,
   onToggle,
 }: ProjectSquircleCardProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const transition = getMorphTransition(prefersReducedMotion);
 
   const folio = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;

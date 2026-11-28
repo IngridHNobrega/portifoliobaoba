@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { Transition } from "framer-motion";
 
 /**
@@ -16,6 +19,30 @@ export const REDUCED_TRANSITION: Transition = {
   ease: "easeOut",
 };
 
-export function getMorphTransition(prefersReducedMotion: boolean | null): Transition {
+export function getMorphTransition(
+  prefersReducedMotion: boolean | null
+): Transition {
   return prefersReducedMotion ? REDUCED_TRANSITION : MORPH_SPRING;
+}
+
+/**
+ * Hook hydration-safe para prefers-reduced-motion:
+ * Retorna sempre false no SSR e na 1ª hidratação (eliminando hydration mismatch
+ * no React 19 / Next.js 16) e sincroniza após montagem no cliente.
+ */
+export function useSafeReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    const rafId = requestAnimationFrame(sync);
+    mq.addEventListener("change", sync);
+    return () => {
+      cancelAnimationFrame(rafId);
+      mq.removeEventListener("change", sync);
+    };
+  }, []);
+
+  return reduced;
 }

@@ -3,10 +3,10 @@
 import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Image as ImageIcon, X } from "lucide-react";
 import type { PopupItem, ProjectItem } from "@/data/portfolio";
-import { getMorphTransition } from "@/lib/motion";
+import { getMorphTransition, useSafeReducedMotion } from "@/lib/motion";
 
 interface ProjectTriPopupLayerProps {
   project: ProjectItem | null;
@@ -131,7 +131,7 @@ export function ProjectTriPopupLayer({
   onClose,
 }: ProjectTriPopupLayerProps) {
   const isClient = useSyncExternalStore(subscribeNoop, getIsClient, getIsServer);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const baseTransition = getMorphTransition(prefersReducedMotion);
 
   if (!isClient) return null;

@@ -1,12 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import {
   Github,
   Instagram,
@@ -18,7 +13,7 @@ import {
 import { useScrollEngine } from "@/components/engine/ScrollEngineContext";
 import { BrasiliaLiveClock } from "@/components/navigation/BrasiliaLiveClock";
 import { portfolioData } from "@/data/portfolio";
-import { getMorphTransition } from "@/lib/motion";
+import { getMorphTransition, useSafeReducedMotion } from "@/lib/motion";
 import { PORTFOLIO_SECTIONS, type SectionId } from "@/types/sections";
 
 const SIDEBAR_ITEMS = PORTFOLIO_SECTIONS.filter((item) => item.showInSidebar);
@@ -39,7 +34,7 @@ export function AutoHideSidebar() {
     subscribeScroll,
   } = useScrollEngine();
 
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const transition = getMorphTransition(prefersReducedMotion);
 
   const [manualOpen, setManualOpen] = useState(false);

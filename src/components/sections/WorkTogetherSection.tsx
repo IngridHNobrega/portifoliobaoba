@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
@@ -13,7 +13,7 @@ import {
   Phone,
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { getMorphTransition } from "@/lib/motion";
+import { getMorphTransition, useSafeReducedMotion } from "@/lib/motion";
 
 /**
  * Tela 07 — Hub de Contato Clicável (WorkTogetherSection — F17)
@@ -21,7 +21,7 @@ import { getMorphTransition } from "@/lib/motion";
  * Framer Motion e iconografia Apple P&B (strokeWidth 1.5).
  */
 export function WorkTogetherSection() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const transition = getMorphTransition(prefersReducedMotion);
 
   const [copiedEmail, setCopiedEmail] = useState(false);
