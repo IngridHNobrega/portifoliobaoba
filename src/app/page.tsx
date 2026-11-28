@@ -1,8 +1,10 @@
 import { HorizontalMagazineEngine } from "@/components/engine/HorizontalMagazineEngine";
 import { MagazinePage } from "@/components/engine/MagazinePage";
 import { AutoHideSidebar } from "@/components/navigation/AutoHideSidebar";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { BaobaBookendSection } from "@/components/sections/BaobaBookendSection";
 import { HomeSection } from "@/components/sections/HomeSection";
+import { PinnedInterludeSection } from "@/components/sections/PinnedInterludeSection";
 import { ProjectsMagazineSection } from "@/components/sections/projects/ProjectsMagazineSection";
 import { portfolioData } from "@/data/portfolio";
 
@@ -29,28 +31,22 @@ export default function PortfolioPage() {
           <ProjectsMagazineSection />
         </MagazinePage>
 
-        {/* (04) QUEM SOU EU (TÉCNICO) — Slot estrutural (implementado na Spec 06) */}
-        <MagazinePage sectionId="04-quem-sou-eu" leafIndex={3}>
-          <div className="flex min-h-screen flex-col items-center justify-center px-8 text-center md:h-screen md:min-h-0">
-            <span className="text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
-              04 / 08 — Quem Sou Eu
-            </span>
-            <h2 className="mt-4 max-w-2xl text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] sm:text-3xl">
-              {portfolioData.about.sectionTitle}
-            </h2>
-          </div>
+        {/* (04) QUEM SOU EU (TÉCNICO) — F14 (Colunas + Dual-Foto) */}
+        <MagazinePage
+          sectionId="04-quem-sou-eu"
+          leafIndex={3}
+          widthMode="auto"
+        >
+          <AboutSection />
         </MagazinePage>
 
-        {/* (05) FRASE ESTÁTICA [Ponto Médio] — Slot estrutural (implementado na Spec 06) */}
-        <MagazinePage sectionId="05-frase-estatica" leafIndex={4}>
-          <div className="flex min-h-screen flex-col items-center justify-center px-8 text-center md:h-screen md:min-h-0">
-            <span className="text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
-              05 / 08 — Pausa Contemplativa
-            </span>
-            <blockquote className="mt-6 max-w-2xl text-lg leading-relaxed font-medium text-[var(--ink-primary)] sm:text-xl">
-              &ldquo;{portfolioData.interludeQuote.text}&rdquo;
-            </blockquote>
-          </div>
+        {/* (05) FRASE ESTÁTICA [Ponto Médio] — F15 (Pausa Contemplativa Fixada) */}
+        <MagazinePage
+          sectionId="05-frase-estatica"
+          leafIndex={4}
+          widthMode="auto"
+        >
+          <PinnedInterludeSection />
         </MagazinePage>
 
         {/* (06) INTERESSES PESSOAIS — Slot estrutural (implementado na Spec 07) */}
