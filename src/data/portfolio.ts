@@ -91,7 +91,7 @@ export const portfolioData: PortfolioData = {
     githubUsername: "IngridHNobrega",
   },
   assets: {
-    baoba: "/images/principais/baoba.jpg",
+    baoba: "/images/principais/baoba-transparent.png",
     seriousPhoto: "/images/principais/fotoperfil1.jpg",
     funPhoto: "/images/principais/fotoperfil2.jpg",
   },
