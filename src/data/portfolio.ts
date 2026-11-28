@@ -61,6 +61,7 @@ export interface PortfolioData {
   baobaWhispers: {
     opening: string;
     closing: string;
+    artworkCredit: string;
   };
   home: {
     languages: readonly string[];
@@ -103,6 +104,7 @@ export const portfolioData: PortfolioData = {
     opening:
       "plantando tecnologia como quem planta baobás, pensando em séculos",
     closing: "código como raiz. futuro como sombra",
+    artworkCredit: '"Baobab à Mohéli" (1863), de Désiré Charnay',
   },
   home: {
     languages: [

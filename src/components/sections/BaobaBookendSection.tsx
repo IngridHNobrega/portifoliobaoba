@@ -145,10 +145,10 @@ export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
         </div>
       </div>
 
-      {/* Frase delicada revelada na lateral direita ao clicar no Baobá */}
+      {/* Frase delicada + crédito da obra revelados na lateral direita ao clicar no Baobá */}
       <AnimatePresence>
         {showWhisper && (
-          <motion.p
+          <motion.div
             key={`baoba-whisper-${variant}`}
             initial={{
               opacity: 0,
@@ -159,11 +159,17 @@ export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
               opacity: 0,
               x: prefersReducedMotion ? 0 : 6,
             }}
-            transition={{ duration: prefersReducedMotion ? 0.15 : 0.45, ease: "easeOut" }}
-            className="pointer-events-none relative z-10 mt-auto mb-4 max-w-[260px] text-center text-xs leading-relaxed font-light tracking-[0.02em] text-[var(--ink-secondary)] md:absolute md:top-1/2 md:right-14 md:my-0 md:max-w-[220px] md:-translate-y-1/2 md:text-right lg:right-20 lg:max-w-[245px]"
+            transition={{
+              duration: prefersReducedMotion ? 0.15 : 0.45,
+              ease: "easeOut",
+            }}
+            className="pointer-events-none relative z-10 mt-auto mb-4 max-w-[260px] text-center text-xs leading-relaxed font-light tracking-[0.02em] text-[var(--ink-secondary)] md:absolute md:top-1/2 md:right-14 md:my-0 md:max-w-[225px] md:-translate-y-1/2 md:text-right lg:right-20 lg:max-w-[250px]"
           >
-            {whisperText}
-          </motion.p>
+            <p>{whisperText}</p>
+            <p className="mt-3 text-[11px] font-light text-[var(--ink-secondary)]/80">
+              {portfolioData.baobaWhispers.artworkCredit}
+            </p>
+          </motion.div>
         )}
       </AnimatePresence>
 
