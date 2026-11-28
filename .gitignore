@@ -1,0 +1,19 @@
+# Inner independent docs repository
+portfoliodocs/
+
+# Original raw images folder (kept local; optimized web copies live in public/images)
+imgs/
+
+# Dependencies & build
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Environment & OS
+.env*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
