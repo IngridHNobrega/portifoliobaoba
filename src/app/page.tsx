@@ -3,6 +3,7 @@ import { MagazinePage } from "@/components/engine/MagazinePage";
 import { AutoHideSidebar } from "@/components/navigation/AutoHideSidebar";
 import { BaobaBookendSection } from "@/components/sections/BaobaBookendSection";
 import { HomeSection } from "@/components/sections/HomeSection";
+import { ProjectsMagazineSection } from "@/components/sections/projects/ProjectsMagazineSection";
 import { portfolioData } from "@/data/portfolio";
 
 export default function PortfolioPage() {
@@ -19,16 +20,13 @@ export default function PortfolioPage() {
           <HomeSection />
         </MagazinePage>
 
-        {/* (03) PROJETOS DE TI — Slot estrutural (implementado na Spec 05) */}
-        <MagazinePage sectionId="03-projetos" leafIndex={2}>
-          <div className="flex min-h-screen flex-col items-center justify-center px-8 text-center md:h-screen md:min-h-0">
-            <span className="text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
-              03 / 08 — Projetos de TI
-            </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-[var(--ink-primary)]">
-              Projetos de TI ({portfolioData.projects.length})
-            </h2>
-          </div>
+        {/* (03) PROJETOS DE TI [5 folhas de revista] — F10, F11, F12, F13 */}
+        <MagazinePage
+          sectionId="03-projetos"
+          leafIndex={2}
+          widthMode="auto"
+        >
+          <ProjectsMagazineSection />
         </MagazinePage>
 
         {/* (04) QUEM SOU EU (TÉCNICO) — Slot estrutural (implementado na Spec 06) */}
