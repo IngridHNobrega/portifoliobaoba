@@ -58,6 +58,10 @@ export interface PortfolioData {
     seriousPhoto: string;
     funPhoto: string;
   };
+  baobaWhispers: {
+    opening: string;
+    closing: string;
+  };
   home: {
     languages: readonly string[];
     stackColophon: string;
@@ -94,6 +98,11 @@ export const portfolioData: PortfolioData = {
     baoba: "/images/principais/baoba-transparent.png",
     seriousPhoto: "/images/principais/fotoperfil1.jpg",
     funPhoto: "/images/principais/fotoperfil2.jpg",
+  },
+  baobaWhispers: {
+    opening:
+      "plantando tecnologia como quem planta baobás, pensando em séculos",
+    closing: "código como raiz. futuro como sombra",
   },
   home: {
     languages: [

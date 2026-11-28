@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { useScrollEngine } from "@/components/engine/ScrollEngineContext";
+import { useSafeReducedMotion } from "@/lib/motion";
 
 interface BaobaBookendSectionProps {
   variant: "opening" | "closing";
@@ -45,19 +47,24 @@ const HORIZONTAL_MASK_STYLE: CSSProperties = {
 
 /**
  * F02 — Narrativa Circular Baobá (BaobaBookendSection)
- * - Fusão editorial: mix-blend-mode: multiply com contraste/opacidade sutis
- *   para integrar o desenho à textura creme (#F4EFE6).
- * - Máscara composta (vertical + horizontal) ajustada exatamente à proporção
- *   real da imagem (1270:1600), dissolvendo tanto a base do tronco quanto os
- *   cortes retos dos galhos laterais.
- * - Respiro amplo no topo e expansão suave no scroll lateral.
+ * - Fusão editorial: mix-blend-mode: multiply com contraste/opacidade sutis.
+ * - Máscara dupla (base do tronco + galhos laterais) na proporção 1270:1600.
+ * - Interação poética: clicar no Baobá revela discretamente na lateral direita
+ *   a frase de abertura (Tela 01) ou de fechamento (Tela 08) em tipografia fina.
  */
 export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
   const { isDesktopHorizontal, scrollToSection } = useScrollEngine();
+  const prefersReducedMotion = useSafeReducedMotion();
   const isOpening = variant === "opening";
+
+  const [showWhisper, setShowWhisper] = useState(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const treeLayerRef = useRef<HTMLDivElement | null>(null);
+
+  const whisperText = isOpening
+    ? portfolioData.baobaWhispers.opening
+    : portfolioData.baobaWhispers.closing;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -99,38 +106,69 @@ export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
       ref={containerRef}
       className="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:px-14 md:py-12"
     >
-      {/* Camada orgânica do Baobá: proporção exata 1270:1600 para máscaras precisas na base e nas laterais */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center pt-14 pb-8 select-none md:pt-16 md:pb-10"
-      >
+      {/* Camada orgânica interativa do Baobá */}
+      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center pt-14 pb-8 select-none md:pt-16 md:pb-10">
         <div
           ref={treeLayerRef}
           style={{ transformOrigin: "50% 74%" }}
           className="relative aspect-[1270/1600] h-[74vh] max-w-[94vw] will-change-transform md:h-[82vh]"
         >
-          {/* Máscara 1: dissolve suavemente a base do tronco */}
-          <div style={VERTICAL_MASK_STYLE} className="relative h-full w-full">
-            {/* Máscara 2: dissolve suavemente os cortes retos dos galhos laterais */}
-            <div
-              style={HORIZONTAL_MASK_STYLE}
-              className="relative h-full w-full"
-            >
-              <Image
-                src={portfolioData.assets.baoba}
-                alt="Ilustração orgânica do Baobá integrada ao papel editorial"
-                fill
-                loading={isOpening ? "eager" : "lazy"}
-                sizes="(max-width: 768px) 94vw, 680px"
-                className="object-contain object-center opacity-[0.9] contrast-[1.06] mix-blend-multiply select-none"
-              />
+          <button
+            type="button"
+            onClick={() => setShowWhisper((prev) => !prev)}
+            aria-expanded={showWhisper}
+            aria-label={
+              isOpening
+                ? "Revelar frase do Baobá de abertura"
+                : "Revelar frase do Baobá de fechamento"
+            }
+            className="pointer-events-auto relative h-full w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)]"
+          >
+            {/* Máscara 1: dissolve suavemente a base do tronco */}
+            <div style={VERTICAL_MASK_STYLE} className="relative h-full w-full">
+              {/* Máscara 2: dissolve suavemente os cortes retos dos galhos laterais */}
+              <div
+                style={HORIZONTAL_MASK_STYLE}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={portfolioData.assets.baoba}
+                  alt="Ilustração orgânica do Baobá integrada ao papel editorial"
+                  fill
+                  loading={isOpening ? "eager" : "lazy"}
+                  sizes="(max-width: 768px) 94vw, 680px"
+                  className="object-contain object-center opacity-[0.9] contrast-[1.06] mix-blend-multiply select-none"
+                />
+              </div>
             </div>
-          </div>
+          </button>
         </div>
       </div>
 
-      {/* Cabeçalho editorial discreto (em desktop na Tela 01 evita colidir com a sidebar expandida) */}
-      <header className="relative z-10 flex w-full max-w-6xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
+      {/* Frase delicada revelada na lateral direita ao clicar no Baobá */}
+      <AnimatePresence>
+        {showWhisper && (
+          <motion.p
+            key={`baoba-whisper-${variant}`}
+            initial={{
+              opacity: 0,
+              x: prefersReducedMotion ? 0 : 10,
+            }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{
+              opacity: 0,
+              x: prefersReducedMotion ? 0 : 6,
+            }}
+            transition={{ duration: prefersReducedMotion ? 0.15 : 0.45, ease: "easeOut" }}
+            className="pointer-events-none relative z-10 mt-auto mb-4 max-w-[260px] text-center text-xs leading-relaxed font-light tracking-[0.02em] text-[var(--ink-secondary)] md:absolute md:top-1/2 md:right-14 md:my-0 md:max-w-[220px] md:-translate-y-1/2 md:text-right lg:right-20 lg:max-w-[245px]"
+          >
+            {whisperText}
+          </motion.p>
+        )}
+      </AnimatePresence>
+
+      {/* Cabeçalho editorial discreto */}
+      <header className="pointer-events-none relative z-10 flex w-full max-w-6xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
         <span className={isOpening ? "md:invisible" : ""}>
           {portfolioData.identity.shortName}
         </span>
@@ -138,7 +176,7 @@ export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
       </header>
 
       {/* Espaçador central preservando o Baobá em destaque */}
-      <div className="flex-1" aria-hidden="true" />
+      <div className="pointer-events-none flex-1" aria-hidden="true" />
 
       {/* Rodapé CTA emergindo suavemente abaixo da base dissolvida do tronco */}
       <footer className="relative z-10 flex w-full max-w-6xl items-center justify-center pb-1">
