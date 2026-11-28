@@ -96,9 +96,9 @@ export function ProjectSquircleCard({
         </span>
       </div>
 
-      {/* Centro do card: título e resumo curto */}
+      {/* Centro do card: título em CAIXA ALTA e resumo curto */}
       <div className="my-auto py-4">
-        <h2 className="text-2xl leading-[1.12] font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] sm:text-3xl">
+        <h2 className="text-2xl leading-[1.12] font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] uppercase sm:text-3xl">
           {project.name}
         </h2>
         <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
