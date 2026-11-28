@@ -237,12 +237,16 @@ export const portfolioData: PortfolioData = {
         "Entrega de uma landing page responsiva de alta conversão, com catálogo visual otimizado via next/image, botão flutuante pulsante (FAB) e fluxo de orçamento direto para o WhatsApp oficial da empresa.",
       popups: [
         {
-          kind: "backlog",
-          caption: "Print 1 da interface — em backlog aguardando envio",
+          kind: "image",
+          src: "/images/projetos/vidracaria-hero.jpg",
+          alt: "Tela inicial em Glassmorphism da Landing Page RP Atacadão",
+          caption: "Tela inicial em Glassmorphism — RP Atacadão",
         },
         {
-          kind: "backlog",
-          caption: "Print 2 da interface — em backlog aguardando envio",
+          kind: "image",
+          src: "/images/projetos/vidracaria-catalogo.jpg",
+          alt: "Catálogo filtrável de serviços e produtos com botão de WhatsApp",
+          caption: "Catálogo filtrável de serviços com CTA para WhatsApp",
         },
         {
           kind: "link",
