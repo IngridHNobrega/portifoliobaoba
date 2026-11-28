@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta Editorial Oficial — VISAO_DE_PRODUTO.md §5.1 */
+  --bg-cream: #F4EFE6;
+  --surface-card: #FBF9F4;
+  --border-subtle: #E4DDD0;
+  --ink-primary: #141413;
+  --ink-secondary: #57534E;
+
+  /* Feixes de Luz Ambiente (blur alto, opacidade 20-35%) */
+  --glow-peach: #FDBA74;
+  --glow-lavender: #C4B5FD;
+  --glow-sky: #93C5FD;
+  --glow-sage: #A7F3D0;
+
+  /* Cores Clicáveis Legíveis na Home */
+  --click-peach: #E07A48;
+  --click-lavender: #7C6AE6;
+  --click-sky: #3B82F6;
+  --click-sage: #2E9B73;
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-cream: var(--bg-cream);
+  --color-surface: var(--surface-card);
+  --color-subtle: var(--border-subtle);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+}
+
+html,
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  font-family: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.editorial-heading {
+  letter-spacing: -0.03em;
+}
