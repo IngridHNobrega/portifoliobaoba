@@ -58,6 +58,11 @@ export interface PortfolioData {
     seriousPhoto: string;
     funPhoto: string;
   };
+  baobaWhispers: {
+    opening: string;
+    closing: string;
+    artworkCredit: string;
+  };
   home: {
     languages: readonly string[];
     stackColophon: string;
@@ -94,6 +99,12 @@ export const portfolioData: PortfolioData = {
     baoba: "/images/principais/baoba-transparent.png",
     seriousPhoto: "/images/principais/fotoperfil1.jpg",
     funPhoto: "/images/principais/fotoperfil2.jpg",
+  },
+  baobaWhispers: {
+    opening:
+      "plantando tecnologia como quem planta baobás, pensando em séculos",
+    closing: "código como raiz. futuro como sombra",
+    artworkCredit: '"Baobab à Mohéli" (1863), de Désiré Charnay',
   },
   home: {
     languages: [
@@ -259,7 +270,7 @@ export const portfolioData: PortfolioData = {
       id: "projeto-05",
       name: "CULTIVA",
       shortSummary:
-        "Aplicativo com IA que ajuda jovens adultos e estudantes a transformar bons hábitos em decisões simples e sustentáveis em Nutrição, Saúde Física, Saúde Mental e Estudos (ODS 3 e 4)",
+        "IA para Nutrição, Saúde Física, Estudos e Saúde Mental em um só APP.",
       problem:
         "Jovens adultos e estudantes têm dificuldade para conciliar alimentação, atividade física e estudos em rotinas concorrentes, agravada pelo alto esforço de registro em apps tradicionais e pela baixa confiabilidade técnica de informações sobre saúde nas redes sociais.",
       myRole:

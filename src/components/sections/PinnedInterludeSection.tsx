@@ -14,21 +14,21 @@ import { portfolioData } from "@/data/portfolio";
 export function PinnedInterludeSection() {
   return (
     <div className="relative z-20 flex min-h-screen w-full flex-col items-center justify-center px-8 pt-20 pb-14 md:h-screen md:min-h-0 md:px-[3cm] md:py-0">
-      {/* Cabeçalho editorial com mini Baobá centralizado (sem colidir com o botão Menu) */}
-      <header className="absolute top-6 right-8 left-8 mx-auto flex max-w-5xl items-center justify-center text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase md:top-10 md:right-[3cm] md:left-[3cm]">
+      {/* Cabeçalho editorial com mini Baobá no canto superior esquerdo */}
+      <header className="absolute top-6 right-8 left-8 mx-auto flex max-w-5xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase md:top-10 md:right-[3cm] md:left-[3cm]">
         <div
-          className="relative h-12 w-12 shrink-0"
+          className="relative h-10 w-10 shrink-0"
           aria-label="Símbolo Baobá"
         >
           <Image
             src={portfolioData.assets.baoba}
             alt="Mini Baobá"
             fill
-            sizes="48px"
+            sizes="40px"
             className="object-contain select-none"
           />
         </div>
-        <span className="absolute right-0">05 / 08</span>
+        <span>05 / 08</span>
       </header>
 
       {/* Bloco central da citação: respiro exatamente simétrico (esquerda === direita) e centro vertical */}
