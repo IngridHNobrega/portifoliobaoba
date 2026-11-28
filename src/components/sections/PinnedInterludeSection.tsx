@@ -69,7 +69,7 @@ export function PinnedInterludeSection() {
     >
       <div
         ref={pinnedStageRef}
-        className="relative z-20 flex min-h-screen w-full flex-col items-center justify-between px-6 py-10 md:h-screen md:min-h-0 md:w-screen md:px-16 md:py-12 md:will-change-transform"
+        className="relative z-20 flex min-h-screen w-full flex-col items-center justify-between px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:w-screen md:px-16 md:py-12 md:will-change-transform"
       >
         {/* Cabeçalho editorial */}
         <header className="flex w-full max-w-5xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">

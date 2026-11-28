@@ -46,7 +46,7 @@ export function HomeSection() {
   const roleColor = palette[roleColorIndex] ?? "#141413";
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-between px-6 py-10 md:h-screen md:min-h-0 md:px-14 md:py-12">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-between px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:px-14 md:py-12">
       {/* Cabeçalho editorial discreto */}
       <header className="flex w-full max-w-6xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
         <span>{portfolioData.identity.shortName}</span>

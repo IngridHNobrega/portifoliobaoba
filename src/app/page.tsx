@@ -4,9 +4,10 @@ import { AutoHideSidebar } from "@/components/navigation/AutoHideSidebar";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { BaobaBookendSection } from "@/components/sections/BaobaBookendSection";
 import { HomeSection } from "@/components/sections/HomeSection";
+import { PersonalInterestsGallery } from "@/components/sections/PersonalInterestsGallery";
 import { PinnedInterludeSection } from "@/components/sections/PinnedInterludeSection";
 import { ProjectsMagazineSection } from "@/components/sections/projects/ProjectsMagazineSection";
-import { portfolioData } from "@/data/portfolio";
+import { WorkTogetherSection } from "@/components/sections/WorkTogetherSection";
 
 export default function PortfolioPage() {
   return (
@@ -49,28 +50,18 @@ export default function PortfolioPage() {
           <PinnedInterludeSection />
         </MagazinePage>
 
-        {/* (06) INTERESSES PESSOAIS — Slot estrutural (implementado na Spec 07) */}
-        <MagazinePage sectionId="06-interesses" leafIndex={5}>
-          <div className="flex min-h-screen flex-col items-center justify-center px-8 text-center md:h-screen md:min-h-0">
-            <span className="text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
-              06 / 08 — Interesses Pessoais
-            </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-[-0.03em] text-[var(--ink-primary)]">
-              Interesses Pessoais ({portfolioData.interests.length})
-            </h2>
-          </div>
+        {/* (06) INTERESSES PESSOAIS [5 categorias + Confeitaria] — F16 */}
+        <MagazinePage
+          sectionId="06-interesses"
+          leafIndex={5}
+          widthMode="auto"
+        >
+          <PersonalInterestsGallery />
         </MagazinePage>
 
-        {/* (07) VAMOS TRABALHAR JUNTOS — Slot estrutural (implementado na Spec 07) */}
+        {/* (07) VAMOS TRABALHAR JUNTOS [WORK] — F17 */}
         <MagazinePage sectionId="07-contato" leafIndex={6}>
-          <div className="flex min-h-screen flex-col items-center justify-center px-8 text-center md:h-screen md:min-h-0">
-            <span className="text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
-              07 / 08 — Contato
-            </span>
-            <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[var(--ink-primary)]">
-              {portfolioData.contact.heading}
-            </h2>
-          </div>
+          <WorkTogetherSection />
         </MagazinePage>
 
         {/* (08) FECHAMENTO BAOBÁ [100%] — F02 */}
