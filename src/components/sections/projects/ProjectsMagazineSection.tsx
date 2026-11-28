@@ -238,7 +238,7 @@ export function ProjectsMagazineSection() {
 
             {/* Rodapé editorial com progresso discreto entre projetos */}
             <footer className="mx-auto flex w-full max-w-6xl items-center justify-between text-[11px] font-medium text-[var(--ink-secondary)]">
-              <span>{project.name}</span>
+              <span className="uppercase">{project.name}</span>
               <span>
                 {canOpen
                   ? "Clique no card quadrado para ver os 3 destaques"

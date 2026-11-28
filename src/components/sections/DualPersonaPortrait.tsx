@@ -1,102 +1,105 @@
 "use client";
 
-import { useState, type PointerEvent } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { Camera, Sparkles } from "lucide-react";
+import gsap from "gsap";
+import { useScrollEngine } from "@/components/engine/ScrollEngineContext";
 import { portfolioData } from "@/data/portfolio";
-import { getMorphTransition } from "@/lib/motion";
 
 /**
- * F14 — DualPersonaPortrait
- * Alterna suavemente entre a foto séria (fotoperfil1.jpg) e a foto divertida
- * (fotoperfil2.jpg) ao passar o mouse (desktop) ou clicar/tocar (desktop/mobile/teclado).
+ * F14 — DualPersonaPortrait (Efeito Porta Giratória no Scroll)
+ * Gira suavemente em 3D (rotateY 0deg -> 180deg) conduzida diretamente pelo
+ * scroll do usuário, revelando a foto divertida no verso como uma porta giratória
+ * e retornando à foto séria ao rolar para trás.
  */
 export function DualPersonaPortrait() {
-  const prefersReducedMotion = useReducedMotion();
-  const transition = getMorphTransition(prefersReducedMotion);
+  const { isDesktopHorizontal } = useScrollEngine();
 
-  const [isHovered, setIsHovered] = useState(false);
-  const [isPinnedFun, setIsPinnedFun] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const doorRef = useRef<HTMLDivElement | null>(null);
 
-  const showFun = isPinnedFun ? !isHovered : isHovered;
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    const door = doorRef.current;
+    if (!wrapper || !door) return;
 
-  const handlePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType === "mouse") {
-      setIsHovered(true);
-    }
-  };
+    const syncRevolvingDoor = () => {
+      const rect = wrapper.getBoundingClientRect();
 
-  const handlePointerLeave = (event: PointerEvent<HTMLButtonElement>) => {
-    if (event.pointerType === "mouse") {
-      setIsHovered(false);
-    }
-  };
+      let rawProgress = 0;
+      if (isDesktopHorizontal) {
+        const vw = window.innerWidth || 1;
+        const centerX = rect.left + rect.width * 0.5;
+        // Inicia o giro ao cruzar 62% da viewport e completa em 18%
+        const startX = vw * 0.62;
+        const endX = vw * 0.18;
+        rawProgress = (startX - centerX) / Math.max(1, startX - endX);
+      } else {
+        const vh = window.innerHeight || 1;
+        const centerY = rect.top + rect.height * 0.5;
+        const startY = vh * 0.72;
+        const endY = vh * 0.28;
+        rawProgress = (startY - centerY) / Math.max(1, startY - endY);
+      }
 
-  const handleClick = () => {
-    setIsPinnedFun((prev) => !prev);
-  };
+      const clamped = Math.min(Math.max(rawProgress, 0), 1);
+      const eased = clamped * clamped * (3 - 2 * clamped);
+      const angleDeg = eased * 180;
+
+      door.style.transform = `rotateY(${angleDeg.toFixed(2)}deg)`;
+    };
+
+    syncRevolvingDoor();
+    gsap.ticker.add(syncRevolvingDoor);
+
+    return () => {
+      gsap.ticker.remove(syncRevolvingDoor);
+    };
+  }, [isDesktopHorizontal]);
 
   return (
-    <motion.button
-      type="button"
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      onClick={handleClick}
-      aria-pressed={showFun}
-      aria-label={
-        showFun
-          ? "Mostrando foto divertida — clique ou retire o mouse para ver a foto séria"
-          : "Mostrando foto séria — passe o mouse ou clique para ver a foto divertida"
-      }
-      whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
-      transition={transition}
-      className="group relative aspect-[3/4] w-full max-w-[290px] cursor-pointer overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] shadow-[0_14px_38px_rgba(20,20,19,0.08)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)] sm:max-w-[310px]"
+    <div
+      ref={wrapperRef}
+      style={{ perspective: "1200px" }}
+      aria-label="Retrato de Ingrid Hanna Nóbrega que gira no scroll alternando entre foto séria e foto divertida"
+      className="relative aspect-[3/4] w-full max-w-[270px] sm:max-w-[290px]"
     >
-      {/* Foto séria (camada base) */}
-      <Image
-        src={portfolioData.assets.seriousPhoto}
-        alt="Retrato profissional de Ingrid Hanna Nóbrega"
-        fill
-        sizes="(max-width: 768px) 290px, 310px"
-        className={`object-cover object-top transition-all duration-500 select-none ${
-          showFun ? "scale-[1.03] opacity-0" : "scale-100 opacity-100"
-        }`}
-      />
+      <div
+        ref={doorRef}
+        style={{ transformStyle: "preserve-3d" }}
+        className="relative h-full w-full will-change-transform"
+      >
+        {/* Face Frontal (0deg): Foto Séria */}
+        <div
+          style={{ backfaceVisibility: "hidden" }}
+          className="absolute inset-0 overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] shadow-[0_14px_38px_rgba(20,20,19,0.08)]"
+        >
+          <Image
+            src={portfolioData.assets.seriousPhoto}
+            alt="Retrato profissional de Ingrid Hanna Nóbrega"
+            fill
+            sizes="(max-width: 768px) 270px, 290px"
+            className="object-cover object-top select-none"
+          />
+        </div>
 
-      {/* Foto divertida (camada sobreposta com crossfade suave) */}
-      <Image
-        src={portfolioData.assets.funPhoto}
-        alt="Foto divertida de Ingrid Hanna Nóbrega comemorando com bolo de formatura"
-        fill
-        sizes="(max-width: 768px) 290px, 310px"
-        className={`object-cover object-center transition-all duration-500 select-none ${
-          showFun ? "scale-100 opacity-100" : "scale-[0.98] opacity-0"
-        }`}
-      />
-
-      {/* Selo discreto Apple P&B no canto inferior */}
-      <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)]/92 px-3 py-1.5 text-[11px] font-medium text-[var(--ink-primary)] shadow-sm backdrop-blur-md">
-        {showFun ? (
-          <>
-            <Sparkles
-              className="h-3.5 w-3.5 text-[var(--ink-primary)]"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <span>Lado B</span>
-          </>
-        ) : (
-          <>
-            <Camera
-              className="h-3.5 w-3.5 text-[var(--ink-primary)]"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            <span>Alternar foto</span>
-          </>
-        )}
-      </span>
-    </motion.button>
+        {/* Face Traseira (180deg): Foto Divertida */}
+        <div
+          style={{
+            backfaceVisibility: "hidden",
+            transform: "rotateY(180deg)",
+          }}
+          className="absolute inset-0 overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface-card)] shadow-[0_14px_38px_rgba(20,20,19,0.08)]"
+        >
+          <Image
+            src={portfolioData.assets.funPhoto}
+            alt="Foto divertida de Ingrid Hanna Nóbrega comemorando com bolo de formatura"
+            fill
+            sizes="(max-width: 768px) 270px, 290px"
+            className="object-cover object-center select-none"
+          />
+        </div>
+      </div>
+    </div>
   );
 }

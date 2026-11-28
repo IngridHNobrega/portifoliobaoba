@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   BookOpen,
   CakeSlice,
@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { portfolioData, type InterestCategory } from "@/data/portfolio";
-import { getMorphTransition } from "@/lib/motion";
+import { getMorphTransition, useSafeReducedMotion } from "@/lib/motion";
 
 const INTEREST_ICONS: Record<InterestCategory["id"], LucideIcon> = {
   "arte-pintura": Palette,
@@ -22,7 +22,7 @@ const INTEREST_ICONS: Record<InterestCategory["id"], LucideIcon> = {
 };
 
 function PhotoGrid({ category }: { category: InterestCategory }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const transition = getMorphTransition(prefersReducedMotion);
   const count = category.photos.length;
 

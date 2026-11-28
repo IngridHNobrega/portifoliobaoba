@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Lock, Plus, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
-import { getMorphTransition } from "@/lib/motion";
+import { getMorphTransition, useSafeReducedMotion } from "@/lib/motion";
 
 interface ProjectSquircleCardProps {
   project: ProjectItem;
@@ -29,7 +29,7 @@ export function ProjectSquircleCard({
   isOpen,
   onToggle,
 }: ProjectSquircleCardProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSafeReducedMotion();
   const transition = getMorphTransition(prefersReducedMotion);
 
   const folio = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
@@ -96,9 +96,9 @@ export function ProjectSquircleCard({
         </span>
       </div>
 
-      {/* Centro do card: título e resumo curto */}
+      {/* Centro do card: título em CAIXA ALTA e resumo curto */}
       <div className="my-auto py-4">
-        <h2 className="text-2xl leading-[1.12] font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] sm:text-3xl">
+        <h2 className="text-2xl leading-[1.12] font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] uppercase sm:text-3xl">
           {project.name}
         </h2>
         <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-[var(--ink-secondary)]">

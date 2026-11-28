@@ -91,7 +91,7 @@ export const portfolioData: PortfolioData = {
     githubUsername: "IngridHNobrega",
   },
   assets: {
-    baoba: "/images/principais/baoba.jpg",
+    baoba: "/images/principais/baoba-transparent.png",
     seriousPhoto: "/images/principais/fotoperfil1.jpg",
     funPhoto: "/images/principais/fotoperfil2.jpg",
   },
@@ -115,7 +115,7 @@ export const portfolioData: PortfolioData = {
   projects: [
     {
       id: "projeto-01",
-      name: "Susana",
+      name: "SUSANA",
       shortSummary:
         "Interface conversacional inteligente integrada ao Meu SUS Digital",
       problem:
@@ -148,7 +148,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "projeto-02",
-      name: "Estação Meteorológica",
+      name: "ESTAÇÃO METEOROLÓGICA",
       shortSummary:
         "Pipeline DevOps e IaC na AWS para validação de dados climáticos",
       problem:
@@ -183,7 +183,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "projeto-03",
-      name: "meu primeiro RAG",
+      name: "MEU PRIMEIRO RAG",
       shortSummary: "Compreendendo a Lógica por trás de um RAG",
       problem:
         "Modelos de linguagem não têm acesso a documentos locais ou informações inéditas e, sem contexto fornecido no prompt, não conseguem responder com precisão a perguntas sobre dados específicos fora do seu treinamento.",

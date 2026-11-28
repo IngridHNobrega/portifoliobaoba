@@ -1,49 +1,62 @@
 "use client";
 
-import { useCallback, useState, type PointerEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, type PointerEvent } from "react";
 import { Globe, Layers } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { getMorphTransition } from "@/lib/motion";
+
+const HOVER_ACCENT_COLORS = [
+  "#E07A48", // Pêssego (--click-peach)
+  "#7C6AE6", // Lavanda (--click-lavender)
+  "#3B82F6", // Céu (--click-sky)
+  "#2E9B73", // Sálvia (--click-sage)
+] as const;
+
+const INK_BLACK = "#141413";
 
 /**
  * Tela 02 — Home Interativa
- * - F07 (InteractiveColorTypography): Nome Completo e Função iniciam em #141413
- *   e alternam suavemente pelas cores oficiais ao passar o mouse por cima (hover),
- *   com suporte acessível a toque/clique em mobile e teclado.
+ * - F07 (InteractiveColorTypography): Cada palavra do Nome Completo e cada segmento
+ *   da Função permanece em preto (#141413) por padrão e assume sua cor exclusiva da
+ *   paleta oficial somente enquanto o mouse passa sobre aquela palavra/segmento
+ *   (com suporte a toque/clique no mobile).
  * - Idiomas exibidos abaixo da função.
  * - F08 (PortfolioStackColophon): Colofão discreto com as tecnologias do portfólio.
  */
 export function HomeSection() {
-  const palette = portfolioData.home.clickPalette;
-  const prefersReducedMotion = useReducedMotion();
-  const transition = getMorphTransition(prefersReducedMotion);
+  const nameWords = portfolioData.identity.fullName.split(" ");
+  const roleParts = portfolioData.identity.role.split(" / ");
 
-  const [nameColorIndex, setNameColorIndex] = useState(0);
-  const [roleColorIndex, setRoleColorIndex] = useState(0);
+  const [hoveredWordIndex, setHoveredWordIndex] = useState<number | null>(null);
+  const [tappedWordIndex, setTappedWordIndex] = useState<number | null>(null);
 
-  const cycleNameColor = useCallback(() => {
-    setNameColorIndex((prev) => (prev + 1) % palette.length);
-  }, [palette.length]);
+  const [hoveredRoleIndex, setHoveredRoleIndex] = useState<number | null>(null);
+  const [tappedRoleIndex, setTappedRoleIndex] = useState<number | null>(null);
 
-  const cycleRoleColor = useCallback(() => {
-    setRoleColorIndex((prev) => (prev + 1) % palette.length);
-  }, [palette.length]);
+  const handleWordEnter =
+    (index: number) => (event: PointerEvent<HTMLSpanElement>) => {
+      if (event.pointerType === "mouse") {
+        setHoveredWordIndex(index);
+      }
+    };
 
-  const handleNamePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
+  const handleWordLeave = (event: PointerEvent<HTMLSpanElement>) => {
     if (event.pointerType === "mouse") {
-      cycleNameColor();
+      setHoveredWordIndex(null);
     }
   };
 
-  const handleRolePointerEnter = (event: PointerEvent<HTMLButtonElement>) => {
+  const handleRoleEnter =
+    (index: number) => (event: PointerEvent<HTMLSpanElement>) => {
+      if (event.pointerType === "mouse") {
+        setHoveredRoleIndex(index);
+      }
+    };
+
+  const handleRoleLeave = (event: PointerEvent<HTMLSpanElement>) => {
     if (event.pointerType === "mouse") {
-      cycleRoleColor();
+      setHoveredRoleIndex(null);
     }
   };
-
-  const nameColor = palette[nameColorIndex] ?? "#141413";
-  const roleColor = palette[roleColorIndex] ?? "#141413";
 
   return (
     <div className="relative flex min-h-screen w-full flex-col items-center justify-between px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:px-14 md:py-12">
@@ -53,41 +66,64 @@ export function HomeSection() {
         <span>02 / 08</span>
       </header>
 
-      {/* Bloco central — Tipografia interativa (F07) + Idiomas */}
+      {/* Bloco central — Tipografia interativa por palavra no hover (F07) + Idiomas */}
       <div className="my-8 flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center">
-        <motion.button
-          type="button"
-          onPointerEnter={handleNamePointerEnter}
-          onClick={cycleNameColor}
-          whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-          transition={transition}
-          aria-label="Alternar cor do nome completo"
-          className="cursor-pointer rounded-2xl px-3 py-2 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)]"
-        >
-          <h1
-            style={{ color: nameColor }}
-            className="text-4xl leading-[1.06] font-extrabold tracking-[-0.03em] transition-colors duration-300 sm:text-5xl md:text-6xl lg:text-[4.25rem]"
-          >
-            {portfolioData.identity.fullName}
-          </h1>
-        </motion.button>
+        <h1 className="flex flex-wrap items-center justify-center gap-x-[0.32em] gap-y-1 text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+          {nameWords.map((word, index) => {
+            const isHighlighted =
+              hoveredWordIndex === index || tappedWordIndex === index;
+            const accentColor =
+              HOVER_ACCENT_COLORS[index % HOVER_ACCENT_COLORS.length];
 
-        <motion.button
-          type="button"
-          onPointerEnter={handleRolePointerEnter}
-          onClick={cycleRoleColor}
-          whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-          transition={transition}
-          aria-label="Alternar cor do título profissional"
-          className="mt-5 cursor-pointer rounded-xl px-3 py-1.5 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)]"
-        >
-          <p
-            style={{ color: roleColor }}
-            className="text-sm font-bold tracking-[0.14em] uppercase transition-colors duration-300 sm:text-base md:text-lg"
-          >
-            {portfolioData.identity.role}
-          </p>
-        </motion.button>
+            return (
+              <span
+                key={`${word}-${index}`}
+                onPointerEnter={handleWordEnter(index)}
+                onPointerLeave={handleWordLeave}
+                onClick={() =>
+                  setTappedWordIndex((prev) => (prev === index ? null : index))
+                }
+                style={{ color: isHighlighted ? accentColor : INK_BLACK }}
+                className="cursor-pointer transition-colors duration-250 select-none"
+              >
+                {word}
+              </span>
+            );
+          })}
+        </h1>
+
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm font-bold tracking-[0.14em] uppercase sm:text-base md:text-lg">
+          {roleParts.map((part, index) => {
+            const isHighlighted =
+              hoveredRoleIndex === index || tappedRoleIndex === index;
+            const accentColor =
+              HOVER_ACCENT_COLORS[(index + 1) % HOVER_ACCENT_COLORS.length];
+
+            return (
+              <span key={part} className="inline-flex items-center gap-2.5">
+                <span
+                  onPointerEnter={handleRoleEnter(index)}
+                  onPointerLeave={handleRoleLeave}
+                  onClick={() =>
+                    setTappedRoleIndex((prev) => (prev === index ? null : index))
+                  }
+                  style={{ color: isHighlighted ? accentColor : INK_BLACK }}
+                  className="cursor-pointer transition-colors duration-250 select-none"
+                >
+                  {part}
+                </span>
+                {index < roleParts.length - 1 && (
+                  <span
+                    className="text-[var(--ink-secondary)]/60"
+                    aria-hidden="true"
+                  >
+                    /
+                  </span>
+                )}
+              </span>
+            );
+          })}
+        </p>
 
         {/* Idiomas abaixo da função */}
         <div
