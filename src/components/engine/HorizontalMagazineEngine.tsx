@@ -20,6 +20,8 @@ import {
 import { PORTFOLIO_SECTIONS, type SectionId } from "@/types/sections";
 
 interface HorizontalMagazineEngineProps {
+  /** Elementos fixos (ex.: AutoHideSidebar em z-50) fora do container pinado do GSAP */
+  overlay?: ReactNode;
   children: ReactNode;
 }
 
@@ -29,6 +31,7 @@ interface HorizontalMagazineEngineProps {
  * F18 (base) — Fallback vertical automático em < 768px via gsap.matchMedia()
  */
 export function HorizontalMagazineEngine({
+  overlay,
   children,
 }: HorizontalMagazineEngineProps) {
   const pinContainerRef = useRef<HTMLDivElement | null>(null);
@@ -321,6 +324,7 @@ export function HorizontalMagazineEngine({
 
   return (
     <ScrollEngineContext.Provider value={contextValue}>
+      {overlay}
       <div
         ref={pinContainerRef}
         className="relative w-full md:h-screen md:overflow-hidden"

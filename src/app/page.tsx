@@ -1,12 +1,13 @@
 import { HorizontalMagazineEngine } from "@/components/engine/HorizontalMagazineEngine";
 import { MagazinePage } from "@/components/engine/MagazinePage";
+import { AutoHideSidebar } from "@/components/navigation/AutoHideSidebar";
 import { BaobaBookendSection } from "@/components/sections/BaobaBookendSection";
 import { portfolioData } from "@/data/portfolio";
 
 export default function PortfolioPage() {
   return (
     <main className="relative w-full">
-      <HorizontalMagazineEngine>
+      <HorizontalMagazineEngine overlay={<AutoHideSidebar />}>
         {/* (01) ABERTURA BAOBÁ [0%] — F02 */}
         <MagazinePage sectionId="01-abertura-baoba" leafIndex={0}>
           <BaobaBookendSection variant="opening" />
