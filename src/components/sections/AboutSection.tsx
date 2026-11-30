@@ -42,7 +42,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 items-start gap-6 md:w-[1080px] md:shrink-0 md:grid-cols-3 md:gap-9 lg:w-[1200px] lg:gap-10">
           <div className="space-y-3.5">
             {/* 1º parágrafo com capitular cursiva grande estilo revista */}
-            <p className="text-[13.5px] leading-[1.64] text-[var(--ink-primary)] md:text-[13px] lg:text-[13.5px]">
+            <p className="text-justify text-[13.5px] leading-[1.64] text-[var(--ink-primary)] md:text-[13px] lg:text-[13.5px]">
               <span
                 style={{ fontFamily: "var(--font-dropcap), cursive" }}
                 className="float-left mr-2.5 -mt-1 text-[3.9rem] leading-[0.76] font-normal text-[var(--ink-primary)] select-none"
@@ -55,7 +55,7 @@ export function AboutSection() {
             {col1Rest.map((text, idx) => (
               <p
                 key={`bio-col1-${idx}`}
-                className="indent-8 text-[13.5px] leading-[1.64] text-[var(--ink-primary)] md:text-[13px] lg:text-[13.5px]"
+                className="indent-8 text-justify text-[13.5px] leading-[1.64] text-[var(--ink-primary)] md:text-[13px] lg:text-[13.5px]"
               >
                 {text}
               </p>
@@ -66,7 +66,7 @@ export function AboutSection() {
             {col2.map((text, idx) => (
               <p
                 key={`bio-col2-${idx}`}
-                className="indent-8 text-[13.5px] leading-[1.64] text-[var(--ink-primary)] md:text-[13px] lg:text-[13.5px]"
+                className="indent-8 text-justify text-[13.5px] leading-[1.64] text-[var(--ink-primary)] md:text-[13px] lg:text-[13.5px]"
               >
                 {text}
               </p>
@@ -77,7 +77,7 @@ export function AboutSection() {
             {col3.map((text, idx) => (
               <p
                 key={`bio-col3-${idx}`}
-                className="indent-8 text-[13.5px] leading-[1.64] text-[var(--ink-primary)] md:text-[13px] lg:text-[13.5px]"
+                className="indent-8 text-justify text-[13.5px] leading-[1.64] text-[var(--ink-primary)] md:text-[13px] lg:text-[13.5px]"
               >
                 {text}
               </p>
