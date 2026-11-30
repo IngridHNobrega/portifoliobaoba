@@ -60,7 +60,7 @@ export function ProjectSquircleCard({
         isInteractive && !prefersReducedMotion ? { scale: 0.98 } : undefined
       }
       transition={transition}
-      className={`group relative flex aspect-square w-full max-w-[320px] flex-col justify-between rounded-[24px] border bg-[var(--surface-card)] p-6 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)] sm:max-w-[350px] sm:p-7 ${
+      className={`group relative flex aspect-square w-full max-w-[300px] flex-col justify-between rounded-[24px] border bg-[var(--surface-card)] p-5 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ink-primary)] sm:max-w-[320px] sm:p-6 md:max-w-[280px] lg:max-w-[300px] xl:max-w-[320px] ${
         isOpen
           ? "cursor-pointer border-[var(--ink-primary)] shadow-[0_18px_46px_rgba(20,20,19,0.12)]"
           : isInteractive

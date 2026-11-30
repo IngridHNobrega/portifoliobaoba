@@ -59,7 +59,7 @@ export function HomeSection() {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-between px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:px-14 md:py-12">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-between px-6 pt-20 pb-8 md:h-dvh md:min-h-0 md:px-14 md:pt-6 md:pb-6">
       {/* Cabeçalho editorial discreto */}
       <header className="flex w-full max-w-6xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
         <span>{portfolioData.identity.shortName}</span>
@@ -67,7 +67,7 @@ export function HomeSection() {
       </header>
 
       {/* Bloco central — Tipografia interativa por palavra no hover (F07) + Idiomas */}
-      <div className="my-8 flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center">
+      <div className="my-6 flex w-full max-w-5xl flex-1 flex-col items-center justify-center text-center md:my-2 md:pb-4">
         <h1 className="flex flex-wrap items-center justify-center gap-x-[0.32em] gap-y-1 text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
           {nameWords.map((word, index) => {
             const isHighlighted =
@@ -128,7 +128,7 @@ export function HomeSection() {
         {/* Idiomas abaixo da função */}
         <div
           aria-label="Idiomas"
-          className="mt-10 flex flex-wrap items-center justify-center gap-2.5"
+          className="mt-8 flex flex-wrap items-center justify-center gap-2.5"
         >
           <span
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)]/85"

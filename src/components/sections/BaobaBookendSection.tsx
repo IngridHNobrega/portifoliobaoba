@@ -104,10 +104,10 @@ export function BaobaBookendSection({ variant }: BaobaBookendSectionProps) {
   return (
     <div
       ref={containerRef}
-      className="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:px-14 md:py-12"
+      className="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden px-6 pt-20 pb-8 md:h-dvh md:min-h-0 md:px-14 md:pt-6 md:pb-6"
     >
       {/* Camada orgânica interativa do Baobá */}
-      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center pt-14 pb-8 select-none md:pt-16 md:pb-10">
+      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center pt-10 pb-10 select-none md:pt-8 md:pb-12">
         <div
           ref={treeLayerRef}
           style={{ transformOrigin: "50% 74%" }}

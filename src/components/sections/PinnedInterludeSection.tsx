@@ -13,9 +13,9 @@ import { portfolioData } from "@/data/portfolio";
  */
 export function PinnedInterludeSection() {
   return (
-    <div className="relative z-20 flex min-h-screen w-full flex-col items-center justify-center px-8 pt-20 pb-14 md:h-screen md:min-h-0 md:px-[3cm] md:py-0">
+    <div className="relative z-20 flex min-h-screen w-full flex-col items-center justify-between px-8 pt-20 pb-8 md:h-dvh md:min-h-0 md:px-[3cm] md:pt-6 md:pb-6">
       {/* Cabeçalho editorial com mini Baobá no canto superior esquerdo */}
-      <header className="absolute top-6 right-8 left-8 mx-auto flex max-w-5xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase md:top-10 md:right-[3cm] md:left-[3cm]">
+      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
         <div
           className="relative h-10 w-10 shrink-0"
           aria-label="Símbolo Baobá"
@@ -31,13 +31,13 @@ export function PinnedInterludeSection() {
         <span>05 / 08</span>
       </header>
 
-      {/* Bloco central da citação: respiro exatamente simétrico (esquerda === direita) e centro vertical */}
+      {/* Bloco central da citação: respiro exatamente simétrico (esquerda === direita) e centro vertical elevado */}
       <div
         data-testid="interlude-quote-box"
-        className="mx-auto flex w-full max-w-[780px] flex-col items-center justify-center text-center"
+        className="mx-auto flex w-full max-w-[780px] flex-1 flex-col items-center justify-center py-6 text-center md:py-0 md:pb-6"
       >
         <Quote
-          className="mb-5 h-6 w-6 text-[var(--ink-primary)] opacity-80"
+          className="mb-3.5 h-6 w-6 text-[var(--ink-primary)] opacity-80"
           strokeWidth={1.5}
           aria-hidden="true"
         />
@@ -46,13 +46,13 @@ export function PinnedInterludeSection() {
           &ldquo;{portfolioData.interludeQuote.text}&rdquo;
         </blockquote>
 
-        <p className="mt-6 text-xs font-medium tracking-[0.16em] text-[var(--ink-secondary)] uppercase sm:text-sm">
+        <p className="mt-4 text-xs font-medium tracking-[0.16em] text-[var(--ink-secondary)] uppercase sm:text-sm">
           — {portfolioData.interludeQuote.author}
         </p>
       </div>
 
       {/* Linha fina de progresso controlada via --interlude-progress pela timeline GSAP */}
-      <footer className="absolute right-8 bottom-6 left-8 mx-auto flex max-w-5xl flex-col items-center gap-2 md:right-[3cm] md:bottom-10 md:left-[3cm]">
+      <footer className="mx-auto flex w-full max-w-5xl shrink-0 flex-col items-center gap-2 pt-2">
         <div className="h-[2px] w-40 overflow-hidden rounded-full bg-[var(--border-subtle)]">
           <div
             className="h-full w-full origin-left bg-[var(--ink-primary)] will-change-transform"

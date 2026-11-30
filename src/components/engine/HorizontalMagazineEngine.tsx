@@ -415,11 +415,11 @@ export function HorizontalMagazineEngine({
       {overlay}
       <div
         ref={pinContainerRef}
-        className="relative w-full md:h-screen md:overflow-hidden"
+        className="relative w-full md:h-dvh md:overflow-hidden"
       >
         <div
           ref={trackRef}
-          className="flex w-full flex-col md:h-screen md:w-max md:flex-row md:flex-nowrap md:will-change-transform"
+          className="flex w-full flex-col md:h-dvh md:w-max md:flex-row md:flex-nowrap md:will-change-transform"
         >
           {children}
         </div>

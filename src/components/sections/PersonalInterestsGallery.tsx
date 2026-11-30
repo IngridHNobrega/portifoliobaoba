@@ -129,13 +129,13 @@ export function PersonalInterestsGallery() {
   const total = portfolioData.interests.length;
 
   return (
-    <div className="flex w-full flex-col md:h-screen md:w-max md:flex-row md:flex-nowrap">
+    <div className="flex w-full flex-col md:h-dvh md:w-max md:flex-row md:flex-nowrap">
       {portfolioData.interests.map((category, index) => {
         const Icon = INTEREST_ICONS[category.id];
         return (
           <article
             key={category.id}
-            className={`relative flex min-h-screen w-full shrink-0 flex-col justify-between bg-[var(--bg-cream)]/80 px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:w-max md:px-14 md:py-10 ${
+            className={`relative flex min-h-screen w-full shrink-0 flex-col justify-between bg-[var(--bg-cream)]/80 px-6 pt-20 pb-8 md:h-dvh md:min-h-0 md:w-max md:px-14 md:pt-6 md:pb-5 ${
               index > 0
                 ? "border-t border-[var(--border-subtle)]/80 md:border-t-0 md:border-l md:border-[var(--border-subtle)]/80 md:shadow-[-14px_0_36px_rgba(20,20,19,0.045)]"
                 : ""
@@ -151,7 +151,7 @@ export function PersonalInterestsGallery() {
             </header>
 
             {/* Spread da categoria: texto editorial + galeria de fotos reais */}
-            <div className="my-8 flex flex-1 flex-col items-start gap-7 md:my-4 md:flex-row md:items-center md:gap-10">
+            <div className="my-6 flex flex-1 flex-col items-start gap-7 md:my-2 md:flex-row md:items-center md:gap-10 md:pb-2">
               <div className="flex w-full max-w-md flex-col gap-4 md:w-[300px] md:shrink-0">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)]">
                   <Icon

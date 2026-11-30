@@ -77,25 +77,25 @@ export function WorkTogetherSection() {
   ];
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-between px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:px-14 md:py-12">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-between px-6 pt-20 pb-8 md:h-dvh md:min-h-0 md:px-14 md:pt-6 md:pb-5">
       {/* Cabeçalho editorial */}
-      <header className="flex w-full max-w-5xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
+      <header className="flex w-full max-w-5xl shrink-0 items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
         <span>{portfolioData.identity.shortName}</span>
         <span>07 / 08</span>
       </header>
 
       {/* Bloco central — WORK + canais de contato clicáveis com morphismo */}
-      <div className="my-8 flex w-full max-w-4xl flex-1 flex-col items-center justify-center">
+      <div className="my-4 flex w-full max-w-4xl flex-1 flex-col items-center justify-center md:my-2 md:pb-4">
         <h2 className="text-center text-5xl font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] sm:text-6xl md:text-7xl">
           {portfolioData.contact.heading}
         </h2>
 
-        <div className="mt-10 grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2">
           {/* Card E-mail (mailto + ação rápida de copiar) */}
           <motion.div
             whileHover={prefersReducedMotion ? undefined : { y: -2.5 }}
             transition={transition}
-            className="flex items-center justify-between gap-3 rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/92 p-5 shadow-[0_8px_26px_rgba(20,20,19,0.05)] transition-colors hover:border-[var(--ink-primary)]/40 sm:col-span-2"
+            className="flex items-center justify-between gap-3 rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/92 p-4 shadow-[0_8px_26px_rgba(20,20,19,0.05)] transition-colors hover:border-[var(--ink-primary)]/40 sm:col-span-2 md:px-5 md:py-3.5"
           >
             <a
               href={`mailto:${portfolioData.contact.email}`}
@@ -156,7 +156,7 @@ export function WorkTogetherSection() {
             whileHover={prefersReducedMotion ? undefined : { y: -2.5 }}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
             transition={transition}
-            className="group flex items-center justify-between gap-3 rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/92 p-5 shadow-[0_8px_26px_rgba(20,20,19,0.05)] transition-colors hover:border-[var(--ink-primary)]/40"
+            className="group flex items-center justify-between gap-3 rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/92 p-4 shadow-[0_8px_26px_rgba(20,20,19,0.05)] transition-colors hover:border-[var(--ink-primary)]/40 md:px-5 md:py-3.5"
           >
             <div className="flex min-w-0 items-center gap-4">
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-cream)]">
@@ -192,7 +192,7 @@ export function WorkTogetherSection() {
               whileHover={prefersReducedMotion ? undefined : { y: -2.5 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
               transition={transition}
-              className="group flex items-center justify-between gap-3 rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/92 p-5 shadow-[0_8px_26px_rgba(20,20,19,0.05)] transition-colors hover:border-[var(--ink-primary)]/40"
+              className="group flex items-center justify-between gap-3 rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface-card)]/92 p-4 shadow-[0_8px_26px_rgba(20,20,19,0.05)] transition-colors hover:border-[var(--ink-primary)]/40 md:px-5 md:py-3.5"
             >
               <div className="flex min-w-0 items-center gap-4">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-cream)]">
@@ -222,7 +222,7 @@ export function WorkTogetherSection() {
       </div>
 
       {/* Rodapé discreto */}
-      <footer className="flex w-full max-w-5xl items-center justify-between text-[11px] font-medium text-[var(--ink-secondary)]">
+      <footer className="flex w-full max-w-5xl shrink-0 items-center justify-between text-[11px] font-medium text-[var(--ink-secondary)]">
         <span>Brasília, DF</span>
         <span>{portfolioData.identity.shortName}</span>
       </footer>

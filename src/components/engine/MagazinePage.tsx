@@ -49,7 +49,7 @@ export function MagazinePage({
       id={sectionId}
       data-section-id={sectionId}
       style={{ zIndex: 10 + leafIndex }}
-      className={`relative min-h-screen shrink-0 bg-[var(--bg-cream)]/75 md:h-screen md:min-h-0 ${widthClass} ${overlapLeafClass} ${className}`}
+      className={`relative min-h-screen shrink-0 bg-[var(--bg-cream)]/75 md:h-dvh md:min-h-0 ${widthClass} ${overlapLeafClass} ${className}`}
     >
       {children}
     </section>
