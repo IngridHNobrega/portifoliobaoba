@@ -62,7 +62,7 @@ export function DualPersonaPortrait() {
       ref={wrapperRef}
       style={{ perspective: "1200px" }}
       aria-label="Retrato de Ingrid Hanna Nóbrega que gira no scroll alternando entre foto séria e foto divertida"
-      className="relative aspect-[3/4] w-full max-w-[270px] sm:max-w-[290px]"
+      className="relative aspect-[3/4] w-full max-w-[250px] sm:max-w-[265px] lg:max-w-[275px]"
     >
       <div
         ref={doorRef}

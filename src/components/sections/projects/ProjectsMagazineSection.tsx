@@ -132,7 +132,7 @@ export function ProjectsMagazineSection() {
   const totalProjects = portfolioData.projects.length;
 
   return (
-    <div className="flex w-full flex-col md:h-screen md:w-max md:flex-row md:flex-nowrap">
+    <div className="flex w-full flex-col md:h-dvh md:w-max md:flex-row md:flex-nowrap">
       {portfolioData.projects.map((project, index) => {
         const canOpen = !isDesktopHorizontal || activeFullProjectId === project.id;
         const isOpen = openProjectId === project.id;
@@ -143,14 +143,14 @@ export function ProjectsMagazineSection() {
             ref={(node) => setSlideRef(project.id, node)}
             data-project-id={project.id}
             style={{ zIndex: 10 + index }}
-            className={`relative flex min-h-screen w-full shrink-0 flex-col justify-between bg-[var(--bg-cream)]/80 px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:w-screen md:px-14 md:py-10 ${
+            className={`relative flex min-h-screen w-full shrink-0 flex-col justify-between bg-[var(--bg-cream)]/80 px-6 pt-20 pb-8 md:h-dvh md:min-h-0 md:w-screen md:px-14 md:pt-6 md:pb-5 ${
               index > 0
                 ? "border-t border-[var(--border-subtle)]/80 md:border-t-0 md:border-l md:border-[var(--border-subtle)]/85 md:shadow-[-18px_0_44px_rgba(20,20,19,0.055)]"
                 : ""
             }`}
           >
             {/* Cabeçalho editorial da folha de projeto */}
-            <header className="mx-auto flex w-full max-w-6xl items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
+            <header className="mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
               <span>Projetos de TI</span>
               <span className="tabular-nums">
                 03 · {String(index + 1).padStart(2, "0")} /{" "}
@@ -159,7 +159,7 @@ export function ProjectsMagazineSection() {
             </header>
 
             {/* Corpo editorial: Card quadrado curvilíneo (esquerda) + 4 blocos (direita) */}
-            <div className="mx-auto my-6 grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-8 md:my-4 md:grid-cols-[minmax(280px,350px)_1fr] md:gap-12">
+            <div className="mx-auto my-5 grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-7 md:my-2 md:min-h-0 md:grid-cols-[minmax(240px,285px)_1fr] md:gap-8 md:pb-2 lg:grid-cols-[minmax(260px,305px)_1fr] xl:grid-cols-[minmax(280px,325px)_1fr] xl:gap-10">
               <div className="flex justify-center md:justify-start">
                 <ProjectSquircleCard
                   project={project}
@@ -171,40 +171,40 @@ export function ProjectsMagazineSection() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-                <div className="rounded-2xl border border-[var(--border-subtle)]/90 bg-[var(--surface-card)]/85 p-4 sm:p-5">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:gap-3.5 lg:gap-4">
+                <div className="rounded-2xl border border-[var(--border-subtle)]/90 bg-[var(--surface-card)]/85 p-3.5 md:px-4 md:py-3.5 lg:p-4">
                   <h3 className="text-[11px] font-bold tracking-[0.18em] text-[var(--ink-secondary)] uppercase">
                     Problema
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
                     {project.problem}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border-subtle)]/90 bg-[var(--surface-card)]/85 p-4 sm:p-5">
+                <div className="rounded-2xl border border-[var(--border-subtle)]/90 bg-[var(--surface-card)]/85 p-3.5 md:px-4 md:py-3.5 lg:p-4">
                   <h3 className="text-[11px] font-bold tracking-[0.18em] text-[var(--ink-secondary)] uppercase">
                     Onde atuei
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
                     {project.myRole}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border-subtle)]/90 bg-[var(--surface-card)]/85 p-4 sm:p-5">
+                <div className="rounded-2xl border border-[var(--border-subtle)]/90 bg-[var(--surface-card)]/85 p-3.5 md:px-4 md:py-3.5 lg:p-4">
                   <h3 className="text-[11px] font-bold tracking-[0.18em] text-[var(--ink-secondary)] uppercase">
                     Dificuldades
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
                     {project.difficulties}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border-subtle)]/90 bg-[var(--surface-card)]/85 p-4 sm:p-5">
+                <div className="rounded-2xl border border-[var(--border-subtle)]/90 bg-[var(--surface-card)]/85 p-3.5 md:px-4 md:py-3.5 lg:p-4">
                   <h3 className="text-[11px] font-bold tracking-[0.18em] text-[var(--ink-secondary)] uppercase">
                     Como foi resolvido
                   </h3>
                   {project.comparison ? (
-                    <div className="mt-2 space-y-2.5 text-xs leading-relaxed">
+                    <div className="mt-1.5 space-y-2 text-xs leading-relaxed">
                       <p className="font-semibold text-[var(--ink-primary)]">
                         Pergunta: &ldquo;{project.comparison.question}&rdquo;
                       </p>
@@ -228,7 +228,7 @@ export function ProjectsMagazineSection() {
                       </div>
                     </div>
                   ) : (
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">
                       {project.solution}
                     </p>
                   )}
@@ -237,7 +237,7 @@ export function ProjectsMagazineSection() {
             </div>
 
             {/* Rodapé editorial com progresso discreto entre projetos */}
-            <footer className="mx-auto flex w-full max-w-6xl items-center justify-between text-[11px] font-medium text-[var(--ink-secondary)]">
+            <footer className="mx-auto flex w-full max-w-6xl shrink-0 items-center justify-between text-[11px] font-medium text-[var(--ink-secondary)]">
               <span className="uppercase">{project.name}</span>
               <span>
                 {canOpen

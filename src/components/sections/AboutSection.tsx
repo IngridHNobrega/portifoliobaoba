@@ -5,7 +5,7 @@ import { portfolioData } from "@/data/portfolio";
 
 /**
  * Tela 04 — Quem Sou Eu (Técnico) — F14 (EditorialBioColumns & DualPersonaPortrait)
- * Skill 05: Distribui os 8 parágrafos integrais em 3 colunas editoriais horizontais
+ * Skill 05: Distribui os 6 parágrafos integrais em 3 colunas editoriais horizontais (2 por coluna)
  * centralizadas verticalmente no enquadramento, sem NENHUM container com overflow-y: auto.
  * - Primeira letra do 1º parágrafo: capitular grande em fonte cursiva (estilo revista).
  * - Demais parágrafos: recuo editorial padrão na primeira linha (indent-8).
@@ -16,22 +16,22 @@ export function AboutSection() {
   const firstLetter = firstParagraph.charAt(0);
   const firstRest = firstParagraph.slice(1);
 
-  const col1Rest = paragraphs.slice(1, 3);
-  const col2 = paragraphs.slice(3, 5);
-  const col3 = paragraphs.slice(5, 8);
+  const col1Rest = paragraphs.slice(1, 2);
+  const col2 = paragraphs.slice(2, 4);
+  const col3 = paragraphs.slice(4, 6);
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col justify-between px-6 pt-20 pb-10 md:h-screen md:min-h-0 md:w-max md:px-16 md:py-8">
+    <div className="relative flex min-h-screen w-full flex-col justify-between px-6 pt-20 pb-8 md:h-dvh md:min-h-0 md:w-max md:px-16 md:pt-6 md:pb-5">
       {/* Cabeçalho editorial */}
-      <header className="flex w-full items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
+      <header className="flex w-full shrink-0 items-center justify-between text-xs font-medium tracking-[0.22em] text-[var(--ink-secondary)] uppercase">
         <span>Quem Sou Eu</span>
         <span>04 / 08</span>
       </header>
 
       {/* Corpo editorial centralizado verticalmente no enquadramento */}
-      <div className="my-auto flex flex-col items-center gap-8 py-6 md:flex-row md:items-center md:gap-14 md:py-0">
+      <div className="my-auto flex flex-1 flex-col items-center justify-center gap-7 py-5 md:flex-row md:items-center md:gap-12 md:pt-0 md:pb-3">
         {/* Coluna de abertura: Título + Foto Porta Giratória */}
-        <div className="flex flex-col items-center gap-5 md:w-[320px] md:shrink-0 md:items-start">
+        <div className="flex flex-col items-center gap-4 md:w-[320px] md:shrink-0 md:items-start">
           <h2 className="text-center text-2xl leading-[1.15] font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] sm:text-[1.75rem] md:text-left">
             {portfolioData.about.sectionTitle}
           </h2>
@@ -87,7 +87,7 @@ export function AboutSection() {
       </div>
 
       {/* Rodapé discreto */}
-      <footer className="flex w-full items-center justify-between text-[11px] font-medium text-[var(--ink-secondary)]">
+      <footer className="flex w-full shrink-0 items-center justify-between text-[11px] font-medium text-[var(--ink-secondary)]">
         <span>{portfolioData.identity.shortName}</span>
         <span>A tecnologia como meio</span>
       </footer>
